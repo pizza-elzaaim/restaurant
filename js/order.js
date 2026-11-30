@@ -1,7 +1,8 @@
 /* ===== إرسال الطلب على واتساب ===== */
-function buildOrderMessage({ name, phone, addr, note, del }){
+function buildOrderMessage({ name, phone, addr, note, del, orderId }){
   const c = CONFIG.currency, fee = del ? CONFIG.deliveryFee : 0, sub = subtotal();
   let msg = `🍕 *طلب جديد - ${CONFIG.name}*\n\n`;
+  if (orderId) msg += `رقم الطلب: ${orderId}\n\n`;
   cartLines().forEach((l, i) => msg += `${i + 1}. ${l.name}${l.size ? ' (' + l.size + ')' : ''} × ${l.qty} = ${l.price * l.qty} ${c}\n`);
   msg += `\nالمجموع: ${sub} ${c}`;
   if (del) msg += `\nالتوصيل: ${fee} ${c}`;
@@ -12,8 +13,10 @@ function buildOrderMessage({ name, phone, addr, note, del }){
   return msg;
 }
 
-function sendOrder(){
+async function sendOrder(){
   const err = $('#err');
+  const button = $('#sendBtn');
+  if (button.disabled) return;
   const name = $('#fName').value.trim();
   const phone = toLatinDigits($('#fPhone').value).trim();
   const addr = $('#fAddr').value.trim(), note = $('#fNote').value.trim();
@@ -27,11 +30,28 @@ function sendOrder(){
   err.textContent = '';
   $('#fPhone').value = phone;
 
-  const url = waLink(buildOrderMessage({ name, phone, addr, note, del }));
-  // على الموبايل: نفس الصفحة (متصفحات فيسبوك/إنستجرام بتمنع النوافذ الجديدة). السلة محفوظة.
+  // افتح النافذة مباشرة من نقرة العميل لتفادي مانع النوافذ بعد انتظار الشبكة.
+  const waWindow = isMobile ? null : window.open('about:blank', '_blank');
+  button.disabled = true;
+  button.textContent = 'جاري حفظ الطلب…';
+
+  let orderId = '';
+  try {
+    const saved = await saveOrderToDatabase({ name, phone, addr, note, del });
+    orderId = saved.orderId;
+    err.textContent = `اتحفظ الطلب برقم ${orderId}. أكّد إرساله في واتساب.`;
+  } catch (error) {
+    console.error('Order database save failed:', error);
+    err.textContent = 'تعذر حفظ الطلب في قاعدة البيانات؛ هيفتح واتساب لإرساله للمحل.';
+  }
+
+  const url = waLink(buildOrderMessage({ name, phone, addr, note, del, orderId }));
+  button.disabled = false;
+  button.textContent = 'إرسال الطلب على واتساب ✅';
+  // على الموبايل نستخدم نفس الصفحة لأن بعض المتصفحات تمنع فتح تبويب جديد.
   if (isMobile) { location.href = url; return; }
-  const w = window.open(url, '_blank');
-  if (!w) location.href = url;
+  if (waWindow) { waWindow.location.href = url; return; }
+  location.href = url;
 }
 
 function initOrder(){

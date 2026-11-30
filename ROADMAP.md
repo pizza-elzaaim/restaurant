@@ -28,6 +28,12 @@
 - [ ] حفظ اسم ورقم وعنوان العميل للطلب الجاي
 - [ ] صور المعرض (`CONFIG.gallery`)
 
+## مرحلة الطلبات وقاعدة البيانات
+- [x] حفظ نسخة من الطلب في Cloudflare D1 عبر Pages Function (`functions/api/orders.js`)
+- [x] الاحتفاظ بإرسال الطلب عبر واتساب بعد محاولة الحفظ
+- [ ] إنشاء قاعدة D1 وتشغيل `database/schema.sql` وربطها باسم `DB` في Cloudflare Pages
+- [ ] نشر المشروع على Cloudflare Pages والتحقق من ظهور أول طلب في D1
+
 ## هيكل الملفات
 ```
 index.html
