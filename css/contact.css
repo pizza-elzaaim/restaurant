@@ -1,0 +1,16 @@
+/* ===== تواصل معنا + الفوتر ===== */
+.contact{background:#140d06}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.c-card{background:var(--card);padding:26px;border-radius:22px;text-align:center}
+.c-card .ic{font-size:2.4rem}
+.c-card h3{margin:8px 0}
+.c-card small{display:block;color:var(--muted);margin-top:6px}
+.c-card a.num{display:block;font-size:1.25rem;font-weight:800;color:var(--yellow);margin:4px 0;direction:ltr}
+.c-card a.num:hover{color:var(--orange)}
+.c-card a.map-link{font-size:1rem;direction:rtl}
+footer{text-align:center;padding:26px;color:var(--muted);font-size:.9rem;border-top:1px solid #ffffff14}
+@media(max-width:760px){
+  .c-card{padding:20px}
+  .c-card a.num{padding:4px 0}
+  footer{padding-bottom:100px}
+}

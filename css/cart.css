@@ -1,0 +1,56 @@
+/* ===== السلة (الدرج الجانبي + الفورم + التوست + شريط الموبايل) ===== */
+.overlay{position:fixed;inset:0;background:#000a;z-index:60;opacity:0;pointer-events:none;transition:.3s}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(440px,100%);background:#1f150b;z-index:70;transform:translateX(-105%);transition:.4s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+html[dir=rtl] .drawer{inset-inline-end:auto;left:0}
+.drawer.open{transform:none}
+.d-head{padding:18px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff1a;position:sticky;top:0;background:#1f150b;z-index:2}
+.d-head h3{font-size:1.4rem}
+.close{background:transparent;color:var(--text);font-size:1.6rem}
+.d-body{flex:1 0 auto;padding:16px 20px}
+.empty{text-align:center;color:var(--muted);margin-top:40px;font-size:1.1rem}
+.line{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed #ffffff1a}
+.line .nm{flex:1}
+.line .nm small{display:block;color:var(--muted)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-size:1.1rem;font-weight:900}
+.qty span{min-width:20px;text-align:center;font-weight:800}
+.line .lp{font-weight:800;color:var(--yellow);min-width:70px;text-align:end}
+.d-foot{padding:16px 20px;border-top:1px solid #ffffff1a;background:#17100a}
+.sum{display:flex;justify-content:space-between;color:var(--muted);margin-bottom:4px}
+.sum.total{color:var(--text);font-size:1.25rem;font-weight:900}
+
+/* الفورم */
+.form input,.form textarea{width:100%;margin:8px 0 0;padding:11px 14px;border-radius:12px;border:2px solid #5a4430;background:#2a1c10;color:var(--text);font-family:inherit;font-size:1rem}
+.form input:focus,.form textarea:focus{outline:none;border-color:var(--orange)}
+.form textarea{resize:none;height:60px}
+.mode{display:flex;gap:8px;margin-top:8px}
+.mode label{flex:1;text-align:center;padding:9px;border:2px solid #5a4430;border-radius:12px;font-weight:700;cursor:pointer}
+.mode input{display:none;width:auto}
+.mode label:has(input:checked){border-color:var(--yellow);background:#fcbf4922;color:var(--yellow)}
+.send{width:100%;margin-top:12px;justify-content:center;background:#25d366;color:#fff;border-radius:14px;padding:14px;font-size:1.1rem;font-weight:900}
+.send:hover{filter:brightness(1.1)}
+.err{color:#ff8080;font-size:.9rem;margin-top:6px;min-height:20px}
+
+/* التوست */
+.toast{position:fixed;bottom:90px;left:50%;transform:translate(-50%,30px);background:var(--yellow);color:var(--dark);padding:10px 22px;border-radius:30px;font-weight:800;z-index:90;opacity:0;transition:.3s;pointer-events:none;
+  max-width:90vw;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* شريط السلة تحت (موبايل) */
+.cart-bar{display:none}
+@media(max-width:760px){
+  body.has-items .cart-bar{display:flex}
+  .cart-bar{position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:45;align-items:center;justify-content:space-between;gap:10px;
+    background:linear-gradient(135deg,var(--red),var(--orange));color:#fff;padding:14px 18px;border-radius:18px;font-weight:800;font-size:1rem;box-shadow:0 10px 30px #0009;width:auto}
+  .cart-bar .cb-count{background:#fff;color:var(--dark);border-radius:20px;padding:0 10px;margin-inline-start:6px}
+  .toast{bottom:calc(150px + env(safe-area-inset-bottom))}
+  .drawer{width:100%}
+  .d-head{padding:12px 16px}
+  .close{width:44px;height:44px}
+  .d-body{padding:12px 16px;min-height:120px}
+  .qty button{width:36px;height:36px}
+  .line .lp{min-width:64px;font-size:.95rem}
+  .d-foot{padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
+  .mode label{padding:10px 6px;font-size:.92rem}
+}

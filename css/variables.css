@@ -1,0 +1,6 @@
+/* ===== الألوان (✏️ غيّر هنا) =====
+   ملاحظة: --orange حالياً أزرق و --yellow أحمر برتقالي (زي الملف الأصلي) */
+:root{
+  --red:#f7360b; --red-dark:#891818; --orange:#1f0ae4; --yellow:#f8360a;
+  --cream:#fff6e5; --dark:#050d12; --card:#2a1c10; --text:#fff3df; --muted:#f7f2ee;
+}
