@@ -200,4 +200,7 @@ CONFIG.menu = [
   { id:62, category:"مكرونات", name:"مكرونه هوت دوج", desc:"سوسيس + صوص + موتزريلا", emoji:"🍝",
     image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOwvsAYMjc-VEE9isEgdyQ4velF2YpwDAe7Qfu0dYxUjdK4zfihU_fBGg&s=10",
     price:80 },
+    { id:63, category:"كريبات", name:"كريب بطاطس صغر", desc:"بطاطس + موتزريلا + خس + كاتشب + مايونيز", emoji:"🌮",
+    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxgQd-ilRPRRN_Z1fzOz0KEWBibqapvqDVsIRaXa4DmA&s=10",
+    price:20 },
 ];
